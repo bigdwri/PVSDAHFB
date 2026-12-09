@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Season of Care | Pleasant View Seventh-day Adventist Church</title>
+    <meta name="description" content="A warm seasonal greeting from your neighbors at Pleasant View Seventh-day Adventist Church in Halifax, PA—with free readings, audiobooks, and local community care.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Lora (Warm Editorial Serif) & Inter (Clean Accessible Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        linen: '#F3EFEA',
+                        evergreen: '#2C4A3E',
+                        evergreenDark: '#1F362D',
+                        ochre: '#B58338',
+                        ochreLight: '#F6EFE4',
+                        charcoal: '#232725',
+                        mutedText: '#525855',
+                        borderWarm: '#E4DDD3'
+                    },
+                    fontFamily: {
+                        serif: ['Lora', 'Georgia', 'Cambria', 'serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base typography and smooth scaling for accessibility toggle */
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+        html.large-text {
+            font-size: 19px;
+        }
+        body {
+            background-color: #FAF8F5;
+            color: #232725;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Focus ring for keyboard & accessibility navigation */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #2C4A3E;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body class="font-sans text-charcoal leading-relaxed selection:bg-ochreLight selection:text-evergreenDark">
+
+    <!-- Top Utility Bar: Subtle Accessibility Text Size Toggle -->
+    <header class="w-full border-b border-borderWarm bg-ivory/90 backdrop-blur-sm sticky top-0 z-20">
+        <div class="max-w-[680px] mx-auto px-5 py-3 flex items-center justify-between gap-3">
+            <span class="text-xs font-medium tracking-wide uppercase text-evergreen">
+                Pleasant View • Halifax, PA
+            </span>
+
+            <!-- Font Size Toggle Control -->
+            <div class="flex items-center gap-1.5 bg-linen p-1 rounded-xl border border-borderWarm" role="group" aria-label="Text size adjustment">
+                <button 
+                    type="button" 
+                    id="btn-standard-text" 
+                    onclick="setFontSize('standard')"
+                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-evergreen text-white shadow-sm transition-colors"
+                    aria-pressed="true"
+                >
+                    Standard Text
+                </button>
+                <button 
+                    type="button" 
+                    id="btn-large-text" 
+                    onclick="setFontSize('large')"
+                    class="px-2.5 py-1 text-xs font-medium rounded-lg text-charcoal hover:bg-white/60 transition-colors"
+                    aria-pressed="false"
+                >
+                    Large Text
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Single-Column Editorial Container -->
+    <main class="max-w-[680px] mx-auto px-5 sm:px-8 pt-8 pb-16">
+
+        <!-- ===================================================================
+             SECTION 1: HEADER & WARM NEIGHBORLY GREETING
+        ==================================================================== -->
+        <section aria-labelledby="welcome-heading" class="mb-12">
+            <!-- Modest Botanical Olive/Winter Sprig & Soft-Gold Star Emblem -->
+            <div class="flex flex-col items-center text-center mb-6">
+                <svg class="w-36 h-12 mb-3" viewBox="0 0 180 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Subtle Four-Point Star / Light Emblem -->
+                    <path d="M90 6L92.2 14.8L101 17L92.2 19.2L90 28L87.8 19.2L79 17L87.8 14.8L90 6Z" stroke="#B58338" stroke-width="1.35" stroke-linejoin="round" fill="#F6EFE4"/>
+                    <circle cx="90" cy="17" r="1.5" fill="#B58338"/>
+                    <!-- Left Botanical Sprig -->
+                    <path d="M72 38C56 38 40 35 24 27" stroke="#2C4A3E" stroke-width="1.35" stroke-linecap="round"/>
+                    <path d="M62 37C57 31 50 29 45 31C49 36 56 38 62 37Z" stroke="#2C4A3E" stroke-width="1.25" stroke-linejoin="round" fill="#FAF8F5"/>
+                    <path d="M48 35C42 29 35 28 30 30C34 35 41 36 48 35Z" stroke="#2C4A3E" stroke-width="1.25" stroke-linejoin="round" fill="#FAF8F5"/>
+                    <path d="M55 37C51 43 44 45 39 43C43 38 50 36 55 37Z" stroke="#2C4A3E" stroke-width="1.25" stroke-linejoin="round" fill="#FAF8F5"/>
+                    <circle cx="67" cy="34" r="1.75" fill="#B58338"/>
+                    <!-- Right Botanical Sprig (Mirrored) -->
+                    <path d="M108 38C124 38 140 35 156 27" stroke="#2C4A3E" stroke-width="1.35" stroke-linecap="round"/>
+                    <path d="M118 37C123 31 130 29 135 31C131 36 124 38 118 37Z" stroke="#2C4A3E" stroke-width="1.25" stroke-linejoin="round" fill="#FAF8F5"/>
+                    <path d="M132 35C138 29 145 28 150 30C146 35 139 36 132 35Z" stroke="#2C4A3E" stroke-width="1.25" stroke-linejoin="round" fill="#FAF8F5"/>
+                    <path d="M125 37C129 43 136 45 141 43C137 38 130 36 125 37Z" stroke="#2C4A3E" stroke-width="1.25" stroke-linejoin="round" fill="#FAF8F5"/>
+                    <circle cx="113" cy="34" r="1.75" fill="#B58338"/>
+                    <!-- Center Anchor Dot -->
+                    <circle cx="90" cy="38" r="2" fill="#2C4A3E"/>
+                </svg>
+
+                <!-- Subtle Eyebrow -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ochreLight border border-ochre/25 text-ochre text-xs font-semibold tracking-wider uppercase mb-4">
+                    <span>From Neighbors Who Care</span>
+                </div>
+
+                <!-- Main Editorial Title -->
+                <h1 id="welcome-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-evergreenDark leading-tight tracking-tight">
+                    A Season of Care for Body, Mind, and Spirit
+                </h1>
+            </div>
+
+            <!-- Personal Welcome Letter Card -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-borderWarm shadow-[0_2px_12px_rgba(35,39,37,0.03)] space-y-4 text-base text-charcoal">
+                <p class="font-serif text-lg text-evergreenDark">
+                    Dear Neighbor,
+                </p>
+                <p>
+                    Thank you for welcoming the holiday fruit basket prepared by someone in our church family—and for taking a moment to look at the card tucked inside your paperback copy of <em class="font-serif">Steps to Christ</em>.
+                </p>
+                <p>
+                    As neighbors right here in our community, we wanted to share something fresh and nourishing for your table. Yet we also recognize that good food cares for only one part of who we are. In a busy, often heavy season, every one of us longs for quiet rest for the mind and genuine hope for the soul.
+                </p>
+                <p>
+                    Our hope is that both the basket and the pages inside point lovingly toward the greatest Gift ever given—God’s personal love, peace, and restoration offered to every heart through Jesus Christ. No strings attached, and no pressure—just warm wishes from neighbors who genuinely care about you.
+                </p>
+                <div class="pt-3 border-t border-borderWarm/70">
+                    <p class="font-serif italic text-evergreen text-base">
+                        Your Friends At The Pleasant View Seventh-day Adventist Church
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gold & Sage Horizontal SVG Section Flourish -->
+        <div class="my-10 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-full max-w-md h-6" viewBox="0 0 360 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="12" y1="12" x2="148" y2="12" stroke="#D6CEC2" stroke-width="1"/>
+                <path d="M164 12C168 8 172 8 176 12C172 16 168 16 164 12Z" stroke="#2C4A3E" stroke-width="1.25"/>
+                <path d="M180 5L181.5 10.5L187 12L181.5 13.5L180 19L178.5 13.5L173 12L178.5 10.5L180 5Z" fill="#B58338"/>
+                <path d="M196 12C192 8 188 8 184 12C188 16 192 16 196 12Z" stroke="#2C4A3E" stroke-width="1.25"/>
+                <line x1="212" y1="12" x2="348" y2="12" stroke="#D6CEC2" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <!-- ===================================================================
+             SECTION 2: THE HEART OF THE SEASON (THE DESIRE OF AGES)
+        ==================================================================== -->
+        <section aria-labelledby="desire-of-ages-heading" class="mb-12">
+            <div class="mb-6">
+                <span class="text-xs font-semibold uppercase tracking-wider text-ochre block mb-1.5">
+                    Reflections on the Meaning of the Season
+                </span>
+                <h2 id="desire-of-ages-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-evergreenDark leading-snug">
+                    The Heart of the Ultimate Gift
+                </h2>
+                <p class="mt-2.5 text-mutedText text-base">
+                    Drawn from the opening chapters of the classic biography <em class="font-serif text-charcoal">The Desire of Ages</em>, these three brief reflections explore why Christ came into our world—and what His presence means for weary hearts today.
+                </p>
+            </div>
+
+            <!-- Three Reflection Cards -->
+            <div class="space-y-5">
+                <!-- Reflection Card 1 -->
+                <article class="bg-white rounded-2xl p-6 border border-borderWarm shadow-[0_2px_10px_rgba(35,39,37,0.025)]">
+                    <div class="flex items-center gap-2.5 mb-2.5">
+                        <span class="w-7 h-7 rounded-full bg-ochreLight text-ochre font-serif font-semibold text-sm flex items-center justify-center shrink-0">
+                            1
+                        </span>
+                        <h3 class="font-serif text-xl font-semibold text-evergreenDark">
+                            “God With Us”
+                        </h3>
+                    </div>
+                    <p class="text-charcoal text-base leading-relaxed">
+                        In <em class="font-serif">Chapter 1 (“God With Us”)</em>, we are reminded that Jesus did not come to overwhelm, condemn, or keep humanity at arm’s length. Instead, He stepped directly into our human experience to reveal the Father’s true character of self-giving love—bridging the distance between heaven and earth so we could know God as a compassionate Friend.
+                    </p>
+                </article>
+
+                <!-- Reflection Card 2 -->
+                <article class="bg-white rounded-2xl p-6 border border-borderWarm shadow-[0_2px_10px_rgba(35,39,37,0.025)]">
+                    <div class="flex items-center gap-2.5 mb-2.5">
+                        <span class="w-7 h-7 rounded-full bg-ochreLight text-ochre font-serif font-semibold text-sm flex items-center justify-center shrink-0">
+                            2
+                        </span>
+                        <h3 class="font-serif text-xl font-semibold text-evergreenDark">
+                            Hope for Ordinary Hearts
+                        </h3>
+                    </div>
+                    <p class="text-charcoal text-base leading-relaxed">
+                        As <em class="font-serif">Chapter 4 (“Unto You a Saviour”)</em> recounts, heaven’s first announcement of the newborn Saviour did not go to kings, scholars, or the powerful. It came in the quiet of the night to humble, hardworking shepherds watching their flocks—proving that God notices ordinary people right where they are and brings light into their darkest hours.
+                    </p>
+                </article>
+
+                <!-- Reflection Card 3 -->
+                <article class="bg-white rounded-2xl p-6 border border-borderWarm shadow-[0_2px_10px_rgba(35,39,37,0.025)]">
+                    <div class="flex items-center gap-2.5 mb-2.5">
+                        <span class="w-7 h-7 rounded-full bg-ochreLight text-ochre font-serif font-semibold text-sm flex items-center justify-center shrink-0">
+                            3
+                        </span>
+                        <h3 class="font-serif text-xl font-semibold text-evergreenDark">
+                            The Gift That Remains
+                        </h3>
+                    </div>
+                    <p class="text-charcoal text-base leading-relaxed">
+                        Seasonal decorations fade and holiday tables are eventually cleared, yet the Gift given at Bethlehem was meant to endure every day of the year. Christ offers lasting peace for anxious minds, forgiveness that lifts heavy burdens, and a quiet, steady companionship that restores the soul long after the holidays pass.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Direct Action Box for The Desire of Ages -->
+            <div class="mt-6 bg-linen rounded-2xl p-5 sm:p-6 border border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-serif font-semibold text-evergreenDark text-base">
+                        Explore the Opening Chapters of <em class="font-serif">The Desire of Ages</em>
+                    </h4>
+                    <p class="text-sm text-mutedText mt-0.5">
+                        Read Chapter 1 (“God With Us”) & Chapter 4 (“Unto You a Saviour”) free online or listen to the audio edition.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 shrink-0">
+                    <a 
+                        href="https://egwwritings.org/read?panels=p130.22&index=0" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-evergreen text-white text-sm font-medium hover:bg-evergreenDark transition-colors"
+                    >
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        <span>Read Chapter 1</span>
+                    </a>
+                    <a 
+                        href="https://egwwritings.org/read?panels=p130.7&index=0" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-evergreen border border-evergreen/25 text-sm font-medium hover:bg-ivory transition-colors"
+                    >
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        <span>Full Book & Audio</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gold & Sage Horizontal SVG Section Flourish -->
+        <div class="my-10 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-full max-w-md h-6" viewBox="0 0 360 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="12" y1="12" x2="148" y2="12" stroke="#D6CEC2" stroke-width="1"/>
+                <path d="M164 12C168 8 172 8 176 12C172 16 168 16 164 12Z" stroke="#2C4A3E" stroke-width="1.25"/>
+                <path d="M180 5L181.5 10.5L187 12L181.5 13.5L180 19L178.5 13.5L173 12L178.5 10.5L180 5Z" fill="#B58338"/>
+                <path d="M196 12C192 8 188 8 184 12C188 16 192 16 196 12Z" stroke="#2C4A3E" stroke-width="1.25"/>
+                <line x1="212" y1="12" x2="348" y2="12" stroke="#D6CEC2" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <!-- ===================================================================
+             SECTION 3: THE ORIGINAL GOSPEL ACCOUNTS (BLUE LETTER BIBLE - NKJV)
+        ==================================================================== -->
+        <section aria-labelledby="gospel-accounts-heading" class="mb-12">
+            <div class="mb-6">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ochre mb-1.5">
+                    <!-- Crisp 1.5px Open Bible Line Icon -->
+                    <svg class="w-4 h-4 text-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/>
+                        <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>
+                        <path d="M6 8h2"/>
+                        <path d="M16 8h2"/>
+                    </svg>
+                    <span>Scripture Readings • New King James Version (NKJV)</span>
+                </span>
+                <h2 id="gospel-accounts-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-evergreenDark leading-snug">
+                    The Original Gospel Accounts
+                </h2>
+                <p class="mt-2.5 text-mutedText text-base">
+                    Read the historical accounts of Jesus’ birth and early life in clean paragraph format directly in the New King James Version (NKJV) via Blue Letter Bible. Each link opens in a new tab.
+                </p>
+            </div>
+
+            <!-- 2x2 Responsive Grid of Scripture Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Matthew 1 -->
+                <a 
+                    href="https://www.blueletterbible.org/nkjv/mat/1/1/p1/s_930001" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group bg-white rounded-2xl p-5 border border-borderWarm hover:border-evergreen/40 hover:shadow-md transition-all flex flex-col justify-between"
+                >
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-evergreen">
+                                <svg class="w-3.5 h-3.5 text-evergreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Matthew Chapter 1</span>
+                            </span>
+                            <svg class="w-4 h-4 text-mutedText group-hover:text-evergreen group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-evergreenDark group-hover:text-evergreen transition-colors">
+                            “Emmanuel — God With Us”
+                        </h3>
+                        <p class="text-sm text-mutedText mt-1.5">
+                            The lineage of Jesus and the angel’s reassurance to Joseph of a Saviour who will save His people.
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-block text-xs font-medium text-ochre group-hover:underline">
+                        Read Matthew 1 (NKJV) →
+                    </span>
+                </a>
+
+                <!-- Matthew 2 -->
+                <a 
+                    href="https://www.blueletterbible.org/nkjv/mat/2/1/p1/s_931001" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group bg-white rounded-2xl p-5 border border-borderWarm hover:border-evergreen/40 hover:shadow-md transition-all flex flex-col justify-between"
+                >
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-evergreen">
+                                <svg class="w-3.5 h-3.5 text-evergreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Matthew Chapter 2</span>
+                            </span>
+                            <svg class="w-4 h-4 text-mutedText group-hover:text-evergreen group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-evergreenDark group-hover:text-evergreen transition-colors">
+                            Seeking the Newborn King
+                        </h3>
+                        <p class="text-sm text-mutedText mt-1.5">
+                            Wise men follow the star from the East to honor the young Child, and God protects His family.
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-block text-xs font-medium text-ochre group-hover:underline">
+                        Read Matthew 2 (NKJV) →
+                    </span>
+                </a>
+
+                <!-- Luke 1 -->
+                <a 
+                    href="https://www.blueletterbible.org/nkjv/luk/1/1/p1/s_974001" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group bg-white rounded-2xl p-5 border border-borderWarm hover:border-evergreen/40 hover:shadow-md transition-all flex flex-col justify-between"
+                >
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-evergreen">
+                                <svg class="w-3.5 h-3.5 text-evergreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Luke Chapter 1</span>
+                            </span>
+                            <svg class="w-4 h-4 text-mutedText group-hover:text-evergreen group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-evergreenDark group-hover:text-evergreen transition-colors">
+                            Promises of Grace and Mercy
+                        </h3>
+                        <p class="text-sm text-mutedText mt-1.5">
+                            Heaven’s announcements to Zacharias and Mary, celebrating God’s faithfulness to humble hearts.
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-block text-xs font-medium text-ochre group-hover:underline">
+                        Read Luke 1 (NKJV) →
+                    </span>
+                </a>
+
+                <!-- Luke 2 -->
+                <a 
+                    href="https://www.blueletterbible.org/nkjv/luk/2/1/p1/s_975001" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group bg-white rounded-2xl p-5 border border-borderWarm hover:border-evergreen/40 hover:shadow-md transition-all flex flex-col justify-between"
+                >
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-evergreen">
+                                <svg class="w-3.5 h-3.5 text-evergreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Luke Chapter 2</span>
+                            </span>
+                            <svg class="w-4 h-4 text-mutedText group-hover:text-evergreen group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-evergreenDark group-hover:text-evergreen transition-colors">
+                            “Good Tidings of Great Joy”
+                        </h3>
+                        <p class="text-sm text-mutedText mt-1.5">
+                            The journey to Bethlehem, the manger birth, and the angels’ song of peace to the shepherds.
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-block text-xs font-medium text-ochre group-hover:underline">
+                        Read Luke 2 (NKJV) →
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Gold & Sage Horizontal SVG Section Flourish -->
+        <div class="my-10 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-full max-w-md h-6" viewBox="0 0 360 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="12" y1="12" x2="148" y2="12" stroke="#D6CEC2" stroke-width="1"/>
+                <path d="M164 12C168 8 172 8 176 12C172 16 168 16 164 12Z" stroke="#2C4A3E" stroke-width="1.25"/>
+                <path d="M180 5L181.5 10.5L187 12L181.5 13.5L180 19L178.5 13.5L173 12L178.5 10.5L180 5Z" fill="#B58338"/>
+                <path d="M196 12C192 8 188 8 184 12C188 16 192 16 196 12Z" stroke="#2C4A3E" stroke-width="1.25"/>
+                <line x1="212" y1="12" x2="348" y2="12" stroke="#D6CEC2" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <!-- ===================================================================
+             SECTION 4: FREE E-BOOKS & AUDIOBOOKS
+        ==================================================================== -->
+        <section aria-labelledby="ebooks-heading" class="mb-12">
+            <div class="mb-6">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ochre mb-1.5">
+                    <!-- Crisp 1.5px Open Book & Headphones Line Icons -->
+                    <svg class="w-4 h-4 text-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <svg class="w-4 h-4 text-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    <span>Read Online or Listen Anytime • Free, No Sign-Up Required</span>
+                </span>
+                <h2 id="ebooks-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-evergreenDark leading-snug">
+                    Free E-Books & Audiobooks
+                </h2>
+                <p class="mt-2.5 text-mutedText text-base">
+                    Whether you prefer reading on your phone or listening quietly while resting or driving, these three timeless books are completely free to read or stream directly in your mobile browser.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Resource 1: Steps to Christ -->
+                <div class="bg-white rounded-2xl p-6 border border-borderWarm shadow-[0_2px_10px_rgba(35,39,37,0.025)]">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-ochreLight text-ochre text-xs font-semibold">
+                                Included in Your Basket
+                            </span>
+                            <h3 class="font-serif text-xl font-semibold text-evergreenDark">
+                                Steps to Christ
+                            </h3>
+                            <p class="text-sm sm:text-base text-mutedText">
+                                The digital and audio companion to the paperback book tucked inside your fruit basket—a warm, accessible guide to finding peace with God, trusting His love, and experiencing daily spiritual renewal.
+                            </p>
+                        </div>
+                        <div class="flex sm:flex-col gap-2.5 shrink-0 pt-1">
+                            <a 
+                                href="https://egwwritings.org/read?panels=p108.1&index=0" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-evergreen text-white text-sm font-medium hover:bg-evergreenDark transition-colors"
+                            >
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                                <span>Read / Listen</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resource 2: The Desire of Ages -->
+                <div class="bg-white rounded-2xl p-6 border border-borderWarm shadow-[0_2px_10px_rgba(35,39,37,0.025)]">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-linen text-evergreen text-xs font-semibold">
+                                Life & Teachings of Jesus
+                            </span>
+                            <h3 class="font-serif text-xl font-semibold text-evergreenDark">
+                                The Desire of Ages
+                            </h3>
+                            <p class="text-sm sm:text-base text-mutedText">
+                                A deeply moving, narrative portrait of the life of Jesus—from the quiet manger in Bethlehem to His compassionate ministry among the hurting, lonely, and searching.
+                            </p>
+                        </div>
+                        <div class="flex sm:flex-col gap-2.5 shrink-0 pt-1">
+                            <a 
+                                href="https://egwwritings.org/read?panels=p130.7&index=0" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-evergreen text-white text-sm font-medium hover:bg-evergreenDark transition-colors"
+                            >
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                                <span>Read / Listen</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resource 3: Thoughts from the Mount of Blessing -->
+                <div class="bg-white rounded-2xl p-6 border border-borderWarm shadow-[0_2px_10px_rgba(35,39,37,0.025)]">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-linen text-evergreen text-xs font-semibold">
+                                Reflections on the Beatitudes
+                            </span>
+                            <h3 class="font-serif text-xl font-semibold text-evergreenDark">
+                                Thoughts from the Mount of Blessing
+                            </h3>
+                            <p class="text-sm sm:text-base text-mutedText">
+                                Thoughtful, practical reflections on Jesus’ Sermon on the Mount—exploring true happiness, forgiveness, freedom from worry, and the quiet strength of God’s kingdom.
+                            </p>
+                        </div>
+                        <div class="flex sm:flex-col gap-2.5 shrink-0 pt-1">
+                            <a 
+                                href="https://egwwritings.org/read?panels=p150.1&index=0" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-evergreen text-white text-sm font-medium hover:bg-evergreenDark transition-colors"
+                            >
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                                <span>Read / Listen</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="mt-4 text-xs text-mutedText text-center">
+                Tip: On the main EGW Writings reader above, tap the speaker/audio icon at the top of any chapter to play the audiobook directly in your mobile browser.
+            </p>
+        </section>
+
+        <!-- Gold & Sage Horizontal SVG Section Flourish -->
+        <div class="my-10 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-full max-w-md h-6" viewBox="0 0 360 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="12" y1="12" x2="148" y2="12" stroke="#D6CEC2" stroke-width="1"/>
+                <path d="M164 12C168 8 172 8 176 12C172 16 168 16 164 12Z" stroke="#2C4A3E" stroke-width="1.25"/>
+                <path d="M180 5L181.5 10.5L187 12L181.5 13.5L180 19L178.5 13.5L173 12L178.5 10.5L180 5Z" fill="#B58338"/>
+                <path d="M196 12C192 8 188 8 184 12C188 16 192 16 196 12Z" stroke="#2C4A3E" stroke-width="1.25"/>
+                <line x1="212" y1="12" x2="348" y2="12" stroke="#D6CEC2" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <!-- ===================================================================
+             SECTION 5: LOCAL CARE & OPEN DOORS
+        ==================================================================== -->
+        <section aria-labelledby="local-care-heading">
+            <div class="bg-evergreenDark text-ivory rounded-3xl p-6 sm:p-9 shadow-lg">
+                <span class="inline-block text-xs font-semibold uppercase tracking-wider text-ochreLight/90 mb-2">
+                    Local Care & Open Doors
+                </span>
+                <h2 id="local-care-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-white leading-snug mb-3">
+                    We’re Right Down the Road
+                </h2>
+                <p class="text-ivory/90 text-base leading-relaxed mb-6">
+                    Whether you would like someone to pray with you, have a question about the book in your basket, or simply want to visit with friendly neighbors on Saturday morning, our doors are always open—with no strings attached.
+                </p>
+
+                <!-- Sabbath Schedule & Location Details -->
+                <div class="bg-white/10 rounded-2xl p-5 sm:p-6 border border-white/15 space-y-5 text-sm sm:text-base">
+                    <!-- Sabbath Morning Schedule -->
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-ochre/25 text-ochreLight flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-serif font-semibold text-white text-base sm:text-lg">
+                                Sabbath Morning Gatherings (Saturdays)
+                            </h3>
+                            <ul class="mt-2 space-y-1.5 text-ivory/90">
+                                <li class="flex flex-wrap items-baseline gap-x-2">
+                                    <span class="font-semibold text-ochreLight">9:30 AM</span>
+                                    <span>— Lively Group Bible Study</span>
+                                </li>
+                                <li class="flex flex-wrap items-baseline gap-x-2">
+                                    <span class="font-semibold text-ochreLight">11:00 AM</span>
+                                    <span>— Divine Worship Service</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Church Location & Google Maps Link -->
+                    <div class="pt-4 border-t border-white/10 flex items-start gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-ochre/25 text-ochreLight flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-serif font-semibold text-white text-base sm:text-lg">
+                                Pleasant View Seventh-day Adventist Church
+                            </h3>
+                            <p class="text-ivory/90 mt-1">
+                                2981 Armstrong Valley Rd, Halifax, PA 17032
+                            </p>
+                            <div class="mt-3">
+                                <a 
+                                    href="https://www.google.com/maps/search/?api=1&query=2981+Armstrong+Valley+Rd,+Halifax,+PA+17032" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-ochre text-white font-medium text-sm hover:bg-ochre/90 transition-colors"
+                                >
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <span>Open in Google Maps</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confirmed Church Email & Phone Contact Block -->
+                    <div class="pt-4 border-t border-white/10 space-y-4">
+                        <div>
+                            <p class="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-ivory/70 font-medium">
+                                <svg class="w-4 h-4 text-ochreLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                </svg>
+                                <span>Reach Out Anytime</span>
+                            </p>
+                            <p class="text-ivory/85 text-sm mt-1">
+                                Have a question, a prayer request, or simply want to connect with a neighbor? Call, text, or send us a note anytime:
+                            </p>
+                            <a 
+                                href="mailto:pleasantviewsda@gmail.com" 
+                                class="inline-flex items-center gap-2 mt-2 text-ochreLight hover:text-white font-medium underline underline-offset-4 transition-colors break-all"
+                            >
+                                <span>pleasantviewsda@gmail.com</span>
+                            </a>
+                        </div>
+
+                        <!-- Tap-to-Call Phone Contacts -->
+                        <div class="pt-3 border-t border-white/10">
+                            <p class="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-ivory/70 font-medium mb-2.5">
+                                <svg class="w-4 h-4 text-ochreLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                <span>Call or Text Directly</span>
+                            </p>
+                            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <li class="bg-white/5 rounded-xl p-3 border border-white/10">
+                                    <span class="block text-xs text-ivory/70">Pastor</span>
+                                    <span class="block font-medium text-white">Joe Weigley</span>
+                                    <a 
+                                        href="tel:+15704921424" 
+                                        class="inline-block mt-1 text-ochreLight hover:text-white font-medium underline underline-offset-4 transition-colors"
+                                    >
+                                        (570) 492-1424
+                                    </a>
+                                </li>
+                                <li class="bg-white/5 rounded-xl p-3 border border-white/10">
+                                    <span class="block text-xs text-ivory/70">Elder</span>
+                                    <span class="block font-medium text-white">Neil Sturm</span>
+                                    <a 
+                                        href="tel:+17178397005" 
+                                        class="inline-block mt-1 text-ochreLight hover:text-white font-medium underline underline-offset-4 transition-colors"
+                                    >
+                                        (717) 839-7005
+                                    </a>
+                                </li>
+                                <li class="bg-white/5 rounded-xl p-3 border border-white/10">
+                                    <span class="block text-xs text-ivory/70">Elder</span>
+                                    <span class="block font-medium text-white">Josh Bailey</span>
+                                    <a 
+                                        href="tel:+13157305991" 
+                                        class="inline-block mt-1 text-ochreLight hover:text-white font-medium underline underline-offset-4 transition-colors"
+                                    >
+                                        (315) 730-5991
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="max-w-[680px] mx-auto px-5 pb-12 text-center text-xs text-mutedText space-y-1.5">
+        <p class="font-serif italic text-sm text-evergreen">
+            Your Friends At The Pleasant View Seventh-day Adventist Church
+        </p>
+        <p>
+            2981 Armstrong Valley Rd, Halifax, PA 17032
+        </p>
+    </footer>
+
+    <!-- Lightweight Vanilla JS for Accessibility Font Size Toggle -->
+    <script>
+        /**
+         * Toggles between Standard (16px base) and Large (19px base) typography
+         * and persists the reader's preference in localStorage.
+         */
+        function setFontSize(size) {
+            const htmlEl = document.documentElement;
+            const btnStandard = document.getElementById('btn-standard-text');
+            const btnLarge = document.getElementById('btn-large-text');
+
+            if (size === 'large') {
+                htmlEl.classList.add('large-text');
+                btnLarge.classList.add('bg-evergreen', 'text-white', 'shadow-sm');
+                btnLarge.classList.remove('text-charcoal', 'hover:bg-white/60');
+                btnLarge.setAttribute('aria-pressed', 'true');
+
+                btnStandard.classList.remove('bg-evergreen', 'text-white', 'shadow-sm');
+                btnStandard.classList.add('text-charcoal', 'hover:bg-white/60');
+                btnStandard.setAttribute('aria-pressed', 'false');
+            } else {
+                htmlEl.classList.remove('large-text');
+                btnStandard.classList.add('bg-evergreen', 'text-white', 'shadow-sm');
+                btnStandard.classList.remove('text-charcoal', 'hover:bg-white/60');
+                btnStandard.setAttribute('aria-pressed', 'true');
+
+                btnLarge.classList.remove('bg-evergreen', 'text-white', 'shadow-sm');
+                btnLarge.classList.add('text-charcoal', 'hover:bg-white/60');
+                btnLarge.setAttribute('aria-pressed', 'false');
+            }
+
+            try {
+                localStorage.setItem('pv_outreach_text_size', size);
+            } catch (e) {
+                // Ignore storage errors in restricted browsing modes
+            }
+        }
+
+        // Restore saved text size preference on load
+        window.addEventListener('DOMContentLoaded', function () {
+            try {
+                const savedSize = localStorage.getItem('pv_outreach_text_size');
+                if (savedSize === 'large') {
+                    setFontSize('large');
+                }
+            } catch (e) {
+                // Default to standard size
+            }
+        });
+    </script>
+</body>
+</html>
